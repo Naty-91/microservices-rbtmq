@@ -1,0 +1,11 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-cv
+    restart: always
+    ports:
+      - "5672:5672"   # Puerto para que Spring Boot envíe mensajes
+      - "15672:15672" # Puerto para ver el panel de control en el navegador
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
